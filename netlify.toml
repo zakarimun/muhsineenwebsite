@@ -1,0 +1,25 @@
+# Netlify builds the website from this repository every time content is published.
+[build]
+  command = "pip install -r requirements.txt && python3 build/build.py"
+  publish = "website"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# The editor and generated files should never be cached for long
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
